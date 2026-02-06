@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day, My Love 🌹</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body,html{width:100%;height:100%;overflow:hidden;font-family:Georgia,serif}
+
+  .page-letter{
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-start;background:linear-gradient(135deg,#1a0000,#3d0000,#1a0000);
+    position:absolute;top:0;left:0;z-index:10;overflow-y:auto;
+    transition:opacity 1.2s ease,transform 1.2s ease;
+  }
+  .page-letter.hidden{opacity:0;transform:scale(.9);pointer-events:none}
+
+  .floating-petals{position:absolute;width:100%;height:100%;pointer-events:none;overflow:hidden}
+  .petal{position:absolute;animation:fall linear infinite;opacity:.5}
+  @keyframes fall{0%{transform:translateY(-5%) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+  .letter-container{position:relative;z-index:2;max-width:620px;width:92%;padding:30px 10px;margin:auto}
+  .letter-title{font-size:clamp(1.8rem,5vw,3rem);color:#ff4d6d;margin-bottom:8px;text-align:center;text-shadow:0 0 20px rgba(255,77,109,.5);animation:glowT 2s ease-in-out infinite alternate}
+  .letter-subtitle{font-size:clamp(1rem,3vw,1.4rem);color:#ff8fa3;margin-bottom:28px;font-style:italic;text-align:center}
+  @keyframes glowT{from{text-shadow:0 0 20px rgba(255,77,109,.5)}to{text-shadow:0 0 40px rgba(255,77,109,.9),0 0 60px rgba(255,77,109,.4)}}
+
+  .letter-body{background:rgba(255,255,255,.05);border:1px solid rgba(255,77,109,.2);border-radius:20px;padding:clamp(20px,4vw,40px);margin-bottom:28px;animation:fadeUp 2s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  .letter-text{color:#ffd6de;font-size:clamp(.88rem,2.4vw,1.12rem);line-height:1.9;text-align:left;white-space:pre-line}
+  .letter-sign{color:#ff4d6d;font-size:clamp(1.1rem,3vw,1.5rem);margin-top:18px;font-style:italic;text-align:center}
+  .heart-divider{font-size:1.4rem;color:#ff4d6d;margin:14px 0;text-align:center;animation:pulseH 1.5s ease-in-out infinite}
+  @keyframes pulseH{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+  .btn-click-me{
+    display:block;margin:0 auto 30px;background:linear-gradient(135deg,#ff4d6d,#c9184a);color:#fff;border:none;
+    padding:16px 50px;font-size:clamp(1.1rem,3vw,1.4rem);font-family:Georgia,serif;border-radius:50px;cursor:pointer;
+    position:relative;overflow:hidden;transition:all .3s;box-shadow:0 0 30px rgba(255,77,109,.4);animation:fadeUp 2.5s ease
+  }
+  .btn-click-me:hover{transform:scale(1.08);box-shadow:0 0 50px rgba(255,77,109,.7)}
+  .btn-click-me::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.15),transparent);animation:shimmer 3s infinite}
+  @keyframes shimmer{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+
+  .page-roses{width:100%;height:100%;background:#000;position:absolute;top:0;left:0;z-index:5;display:none;overflow:hidden;touch-action:none}
+  .page-roses.active{display:block}
+
+  .rose-wrap{position:absolute;pointer-events:none;transform-origin:center top}
+  .rose-pop{animation:rosePop .7s cubic-bezier(.34,1.56,.64,1) forwards}
+  @keyframes rosePop{0%{transform:scale(0) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(var(--rot,0deg));opacity:1}}
+
+  .rose-fall{opacity:0;animation:roseFall var(--dur,3s) ease-out forwards}
+  @keyframes roseFall{0%{transform:translateY(calc(-100vh)) rotate(var(--rot,0deg));opacity:0}15%{opacity:1}100%{transform:translateY(0) rotate(var(--rot,0deg));opacity:1}}
+
+  .rose-sway{animation:sway 3s ease-in-out infinite alternate}
+  @keyframes sway{0%{transform:rotate(var(--rot,0deg))}100%{transform:rotate(calc(var(--rot,0deg) + 3deg))}}
+
+  .btn-rain{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#ff1744,#880e4f);color:#fff;border:2px solid rgba(255,77,109,.4);
+    padding:13px 32px;font-size:clamp(.95rem,2.5vw,1.15rem);font-family:Georgia,serif;border-radius:50px;
+    cursor:pointer;z-index:100;transition:all .3s;box-shadow:0 0 25px rgba(255,23,68,.5);white-space:nowrap
+  }
+  .btn-rain:hover{transform:translateX(-50%) scale(1.08);box-shadow:0 0 45px rgba(255,23,68,.8)}
+
+  .touch-hint{position:fixed;top:18px;left:50%;transform:translateX(-50%);color:rgba(255,77,109,.6);font-family:Georgia,serif;font-size:clamp(.78rem,2vw,.95rem);z-index:100;animation:fadeHint 5s ease forwards;pointer-events:none;white-space:nowrap;text-align:center}
+  @keyframes fadeHint{0%,60%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="page-letter" id="pageLetter">
+  <div class="floating-petals" id="petals"></div>
+  <div class="letter-container">
+    <div class="letter-title">🌹 Happy Rose Day 🌹</div>
+    <div class="letter-subtitle">A little something for my forever person</div>
+    <div class="letter-body">
+      <div class="letter-text">My Dearest Love,
+
+Every rose in the world could never match the beauty you bring into my life... You are my sunrise and my sunset my calm in every storm and the reason my heart beats a little faster every single day
+
+On this Rose Day... I want you to know  you are not just my girlfriend you are my best friend my soulmate and my entire universe wrapped into one beautiful person.✨
+
+Every moment with you feels like a garden in full bloom  colorful aliv and absolutely magical... Your smile alone could make a thousand roses jealous.
+
+I dont just love you today. I loved you yesterday, I love you now and Ill love you for every tomorrow that comes our way.
+
+You are my forever, baby. I Love you Always and endlessly meri wifeey. 💕</div>
+      <div class="heart-divider">💗 💗 💗</div>
+      <div class="letter-sign">Forever Yours,<br>Your Love ❤️</div>
+    </div>
+    <button class="btn-click-me" onclick="goToRoses()">🌹 Click Me, Baby 🌹</button>
+  </div>
+</div>
+
+<div class="page-roses" id="pageRoses">
+  <div class="touch-hint">✨ Touch anywhere to bloom roses ✨</div>
+  <button class="btn-rain" id="btnRain" onclick="roseRain()">🌹 Roses For You 🌹</button>
+</div>
+
+<script>
+const petalsC=document.getElementById('petals');
+const petalE=['🌹','💗','🩷','✨','🌸','💕'];
+for(let i=0;i<18;i++){const p=document.createElement('div');p.className='petal';p.textContent=petalE[i%petalE.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.animationDelay=(Math.random()*10)+'s';p.style.fontSize=(1+Math.random()*1.2)+'rem';petalsC.appendChild(p)}
+
+function goToRoses(){const l=document.getElementById('pageLetter'),r=document.getElementById('pageRoses');l.classList.add('hidden');setTimeout(()=>{l.style.display='none';r.classList.add('active')},1200)}
+
+const NS="http://www.w3.org/2000/svg";
+const roseColors=[
+  {petal:'#e53935',dark:'#8e0000',light:'#ff6f60',glow:'#ff1744'},
+  {petal:'#ec407a',dark:'#b4004e',light:'#ff77a9',glow:'#ff4081'},
+  {petal:'#fdd835',dark:'#c6a700',light:'#ffff6b',glow:'#ffea00'},
+  {petal:'#f5f5f5',dark:'#c2c2c2',light:'#ffffff',glow:'#e0e0e0'},
+  {petal:'#ab47bc',dark:'#790e8b',light:'#df78ef',glow:'#e040fb'},
+  {petal:'#ff7043',dark:'#c63f17',light:'#ffa270',glow:'#ff6e40'},
+  {petal:'#42a5f5',dark:'#0077c2',light:'#80d6ff',glow:'#448aff'},
+  {petal:'#ef9a9a',dark:'#e57373',light:'#ffcccb',glow:'#ff8a80'},
+  {petal:'#ce93d8',dark:'#9c64a6',light:'#e1bee7',glow:'#ea80fc'},
+  {petal:'#ffb74d',dark:'#c88719',light:'#ffe97d',glow:'#ffab40'},
+  {petal:'#f48fb1',dark:'#bf5f82',light:'#ffc1e3',glow:'#ff80ab'},
+  {petal:'#b71c1c',dark:'#7f0000',light:'#f05545',glow:'#d50000'},
+];
+
+function svgEl(tag,attrs){const e=document.createElementNS(NS,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+function createRoseSVG(c,curve){
+  curve=curve||0;
+  const svg=svgEl("svg",{viewBox:"0 0 100 300",width:"100%",height:"100%"});
+  svg.appendChild(svgEl("path",{d:`M 50,78 Q ${50+curve},185 50,298`,stroke:"#b0b0b0","stroke-width":"3.2",fill:"none","stroke-linecap":"round"}));
+  svg.appendChild(svgEl("path",{d:`M 51.5,79 Q ${51.5+curve},185 51.5,297`,stroke:"rgba(255,255,255,0.35)","stroke-width":"1.2",fill:"none","stroke-linecap":"round"}));
+  svg.appendChild(svgEl("path",{d:`M 48.5,79 Q ${48.5+curve},185 48.5,297`,stroke:"rgba(80,80,80,0.5)","stroke-width":"0.8",fill:"none","stroke-linecap":"round"}));
+  [[48,135,-7,-9],[52,175,7,-9],[48,225,-7,-9],[52,265,7,-9]].forEach(([x,y,dx,dy])=>{svg.appendChild(svgEl("path",{d:`M ${x},${y} Q ${x+dx*.6},${y+dy*.5} ${x+dx},${y+dy}`,stroke:"#a8a8a8","stroke-width":"2",fill:"none","stroke-linecap":"round"}))});
+  svg.appendChild(svgEl("path",{d:"M 49,160 C 30,148 18,135 25,118 C 32,118 42,132 49,160",fill:"#2e7d32",opacity:".9"}));
+  svg.appendChild(svgEl("path",{d:"M 49,160 C 38,147 30,132 32,120",stroke:"#1b5e20","stroke-width":".9",fill:"none"}));
+  svg.appendChild(svgEl("path",{d:"M 51,205 C 70,193 82,180 75,163 C 68,163 58,177 51,205",fill:"#388e3c",opacity:".9"}));
+  svg.appendChild(svgEl("path",{d:"M 51,205 C 62,192 70,177 68,165",stroke:"#1b5e20","stroke-width":".9",fill:"none"}));
+  svg.appendChild(svgEl("path",{d:"M 44,76 C 38,68 30,72 34,62 C 40,60 44,68 44,76",fill:"#2e7d32"}));
+  svg.appendChild(svgEl("path",{d:"M 56,76 C 62,68 70,72 66,62 C 60,60 56,68 56,76",fill:"#2e7d32"}));
+  svg.appendChild(svgEl("path",{d:"M 50,80 C 46,72 42,76 44,66 C 48,64 50,72 50,80",fill:"#388e3c"}));
+  svg.appendChild(svgEl("path",{d:"M 50,80 C 54,72 58,76 56,66 C 52,64 50,72 50,80",fill:"#2e7d32"}));
+  for(let i=0;i<5;i++)svg.appendChild(svgEl("path",{d:"M 50,48 C 28,34 22,6 50,-2 C 78,6 72,34 50,48",fill:c.petal,opacity:".65",transform:`rotate(${i*72}, 50, 48)`}));
+  for(let i=0;i<5;i++)svg.appendChild(svgEl("path",{d:"M 50,48 C 34,38 30,18 50,10 C 70,18 66,38 50,48",fill:c.light,opacity:".75",transform:`rotate(${i*72+36}, 50, 48)`}));
+  for(let i=0;i<5;i++)svg.appendChild(svgEl("path",{d:"M 50,48 C 40,42 38,30 50,24 C 62,30 60,42 50,48",fill:c.petal,opacity:".85",transform:`rotate(${i*72+18}, 50, 48)`}));
+  for(let i=0;i<3;i++)svg.appendChild(svgEl("path",{d:"M 50,48 C 44,44 42,36 50,32 C 58,36 56,44 50,48",fill:c.light,opacity:".9",transform:`rotate(${i*120+60}, 50, 48)`}));
+  svg.appendChild(svgEl("ellipse",{cx:50,cy:45,rx:6,ry:8,fill:c.dark}));
+  svg.appendChild(svgEl("path",{d:"M 48,50 Q 44,45 48,41 Q 52,39 54,44 Q 55,49 52,51",fill:"none",stroke:c.light,"stroke-width":"1.3",opacity:".7"}));
+  return svg;
+}
+
+const pageRoses=document.getElementById('pageRoses');
+
+function spawnRose(x,y,anim,size){
+  anim=anim||'pop';size=size||(70+Math.random()*40);
+  const h=size*3;const c=roseColors[Math.floor(Math.random()*roseColors.length)];
+  const curve=(Math.random()-0.5)*6;const rot=(Math.random()-0.5)*16;
+  const wrap=document.createElement('div');
+  wrap.className='rose-wrap '+(anim==='pop'?'rose-pop':'');
+  wrap.style.width=size+'px';wrap.style.height=h+'px';
+  wrap.style.left=(x-size/2)+'px';wrap.style.top=(y-h*0.15)+'px';
+  wrap.style.setProperty('--rot',rot+'deg');
+  wrap.style.filter=`drop-shadow(0 0 12px ${c.glow}) drop-shadow(0 0 25px ${c.glow}66)`;
+  wrap.appendChild(createRoseSVG(c,curve));pageRoses.appendChild(wrap);
+  if(anim==='pop')setTimeout(()=>{wrap.classList.remove('rose-pop');wrap.classList.add('rose-sway')},700);
+  return wrap;
+}
+
+function spawnFallingRose(x,finalY,delay,size){
+  size=size||(55+Math.random()*30);
+  const h=size*3;const c=roseColors[Math.floor(Math.random()*roseColors.length)];
+  const curve=(Math.random()-0.5)*6;const rot=(Math.random()-0.5)*10;
+  const dur=1.5+Math.random()*1.2;
+  const wrap=document.createElement('div');
+  wrap.className='rose-wrap rose-fall';
+  wrap.style.width=size+'px';wrap.style.height=h+'px';
+  wrap.style.left=(x-size/2)+'px';wrap.style.top=finalY+'px';
+  wrap.style.setProperty('--rot',rot+'deg');wrap.style.setProperty('--dur',dur+'s');
+  wrap.style.animationDelay=delay+'s';
+  wrap.style.filter=`drop-shadow(0 0 10px ${c.glow}) drop-shadow(0 0 22px ${c.glow}55)`;
+  wrap.appendChild(createRoseSVG(c,curve));pageRoses.appendChild(wrap);
+  setTimeout(()=>{wrap.classList.remove('rose-fall');wrap.classList.add('rose-sway');wrap.style.opacity='1'},((delay+dur)*1000)+50);
+}
+
+pageRoses.addEventListener('click',e=>{if(e.target.closest('.btn-rain'))return;spawnRose(e.clientX,e.clientY)});
+pageRoses.addEventListener('touchstart',e=>{if(e.target.closest('.btn-rain'))return;for(let t of e.touches)spawnRose(t.clientX,t.clientY)},{passive:true});
+let touchThrottle=0;
+pageRoses.addEventListener('touchmove',e=>{e.preventDefault();const now=Date.now();if(now-touchThrottle<100)return;touchThrottle=now;for(let t of e.touches)spawnRose(t.clientX,t.clientY)},{passive:false});
+
+// Generate 'A' letter points
+function getLetterAPoints(W,H,roseSize){
+  const points=[];
+  const pad=roseSize*1.2;
+  const topY=pad+20;
+  const botY=H-80-roseSize*1.5;
+  const midY=topY+(botY-topY)*0.55;
+  const centerX=W/2;
+  const halfW=Math.min(W*0.35, (botY-topY)*0.38);
+  const step=roseSize*0.7;
+
+  // Left leg
+  const leftTopX=centerX;const leftTopY=topY;
+  const leftBotX=centerX-halfW;const leftBotY=botY;
+  const leftLen=Math.sqrt((leftBotX-leftTopX)**2+(leftBotY-leftTopY)**2);
+  const leftSteps=Math.floor(leftLen/step);
+  for(let i=0;i<=leftSteps;i++){
+    const t=i/leftSteps;
+    points.push({x:leftTopX+(leftBotX-leftTopX)*t, y:leftTopY+(leftBotY-leftTopY)*t});
+  }
+
+  // Right leg
+  const rightBotX=centerX+halfW;
+  const rightLen=Math.sqrt((rightBotX-centerX)**2+(botY-topY)**2);
+  const rightSteps=Math.floor(rightLen/step);
+  for(let i=1;i<=rightSteps;i++){
+    const t=i/rightSteps;
+    points.push({x:centerX+(rightBotX-centerX)*t, y:topY+(botY-topY)*t});
+  }
+
+  // Crossbar
+  const crossT=(midY-topY)/(botY-topY);
+  const crossLeftX=leftTopX+(leftBotX-leftTopX)*crossT;
+  const crossRightX=centerX+(rightBotX-centerX)*crossT;
+  const crossLen=crossRightX-crossLeftX;
+  const crossSteps=Math.floor(crossLen/step);
+  for(let i=0;i<=crossSteps;i++){
+    const t=i/crossSteps;
+    points.push({x:crossLeftX+(crossRightX-crossLeftX)*t, y:midY});
+  }
+
+  return points;
+}
+
+function roseRain(){
+  const btn=document.getElementById('btnRain');
+  btn.style.pointerEvents='none';btn.style.opacity='.5';
+
+  const W=window.innerWidth,H=window.innerHeight;
+  const isSmall=W<500;
+  const roseSize=isSmall?38:55;
+  const pts=getLetterAPoints(W,H,roseSize);
+
+  // Clear old A-roses
+  document.querySelectorAll('.a-rose').forEach(e=>e.remove());
+
+  pts.forEach((p,i)=>{
+    const delay=i*0.04+Math.random()*0.3;
+    const size=roseSize+Math.random()*10;
+    const h=size*3;
+    const c=roseColors[Math.floor(Math.random()*roseColors.length)];
+    const curve=(Math.random()-0.5)*5;
+    const rot=(Math.random()-0.5)*10;
+    const dur=1.2+Math.random()*1;
+
+    const wrap=document.createElement('div');
+    wrap.className='rose-wrap rose-fall a-rose';
+    wrap.style.width=size+'px';wrap.style.height=h+'px';
+    wrap.style.left=(p.x-size/2)+'px';
+    wrap.style.top=(p.y-h*0.15)+'px';
+    wrap.style.setProperty('--rot',rot+'deg');
+    wrap.style.setProperty('--dur',dur+'s');
+    wrap.style.animationDelay=delay+'s';
+    wrap.style.filter=`drop-shadow(0 0 10px ${c.glow}) drop-shadow(0 0 22px ${c.glow}55)`;
+    wrap.appendChild(createRoseSVG(c,curve));
+    pageRoses.appendChild(wrap);
+
+    setTimeout(()=>{
+      wrap.classList.remove('rose-fall');
+      wrap.classList.add('rose-sway');
+      wrap.style.opacity='1';
+    },((delay+dur)*1000)+50);
+  });
+
+  const totalTime=pts.length*0.04+1.8+1.5;
+  setTimeout(()=>{btn.style.pointerEvents='auto';btn.style.opacity='1'},totalTime*1000);
+}
+</script>
+</body>
+</html>
